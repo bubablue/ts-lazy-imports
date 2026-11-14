@@ -1,0 +1,63 @@
+name: Checks
+
+on:
+  workflow_call:
+    inputs:
+      full:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: Plugin inside tsserver
+        run: npm run test:tsserver
+      - name: Package contents
+        run: npm pack --dry-run
+
+  typescript:
+    name: typescript ${{ matrix.typescript }}
+    if: inputs.full
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        typescript: ['5.0.4', '5', '6']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Download TypeScript ${{ matrix.typescript }}
+        run: |
+          mkdir -p .typescript-matrix
+          npm pack "typescript@${{ matrix.typescript }}" --pack-destination .typescript-matrix
+          tar xzf .typescript-matrix/typescript-*.tgz -C .typescript-matrix
+      - name: Unit tests against TypeScript ${{ matrix.typescript }}
+        run: npx jest --moduleNameMapper='{"^typescript$":"<rootDir>/.typescript-matrix/package/lib/typescript.js"}'
+        env:
+          EXPECTED_TYPESCRIPT: ${{ matrix.typescript }}
+      - name: Plugin inside tsserver ${{ matrix.typescript }}
+        run: npm run test:tsserver -- .typescript-matrix/package

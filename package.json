@@ -1,0 +1,51 @@
+{
+  "name": "ts-lazy-imports",
+  "version": "0.1.0",
+  "description": "TypeScript language service plugin that adds dynamic imports (next/dynamic, React.lazy, loadable, import()) to Find All References and Go to Definition in every tsserver-based editor",
+  "keywords": [
+    "typescript",
+    "typescript-plugin",
+    "language-service",
+    "tsserver",
+    "find-references",
+    "go-to-definition",
+    "dynamic-import",
+    "lazy",
+    "react-lazy",
+    "next-dynamic",
+    "loadable-components",
+    "code-splitting"
+  ],
+  "author": "Jose",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bubablue/ts-lazy-imports.git"
+  },
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "watch": "tsc --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prepublishOnly": "npm run build && npm test",
+    "test:tsserver": "node scripts/tsserver-smoke.js"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0.0 <7"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.5.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  }
+}
