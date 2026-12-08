@@ -37,7 +37,7 @@ jobs:
         run: npm pack --dry-run
 
   typescript:
-    name: typescript ${{ matrix.typescript }}
+    name: typescript
     if: inputs.full
     needs: verify
     runs-on: ubuntu-latest
