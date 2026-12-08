@@ -1,0 +1,24 @@
+name: Pattern request
+description: A lazy-loading wrapper or dynamic import pattern the plugin doesn't detect
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: pattern
+    attributes:
+      label: Code that should be detected
+      description: The wrapper call and the module it loads.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: library
+    attributes:
+      label: Library
+      description: The package the wrapper comes from, if any.
+      placeholder: "@loadable/component"
+  - type: textarea
+    id: custom-matchers
+    attributes:
+      label: Did customMatchers help?
+      description: If a `customMatchers` entry almost covers it, say what was missing.
