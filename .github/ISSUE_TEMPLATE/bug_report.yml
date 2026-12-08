@@ -1,0 +1,54 @@
+name: Bug report
+description: A reference or definition is missing, wrong, or the plugin doesn't load
+labels:
+  - bug
+body:
+  - type: input
+    id: plugin-version
+    attributes:
+      label: ts-lazy-imports version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: typescript-version
+    attributes:
+      label: TypeScript version used by the editor
+      description: 'In VS Code, run "TypeScript: Select TypeScript Version" to see it.'
+      placeholder: 5.9.3
+    validations:
+      required: true
+  - type: dropdown
+    id: editor
+    attributes:
+      label: Editor
+      options:
+        - VS Code
+        - Neovim
+        - Zed
+        - Sublime Text
+        - Emacs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The request you ran (Find All References or Go to Definition), on which symbol, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: The `plugins` part of your tsconfig, the module that is loaded, and the code that loads it. A link to a small repository works too.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: tsserver log
+      description: Lines that start with `[ts-lazy-imports]`, from a tsserver log with logging enabled. Remove any paths or names you don't want to share.
+      render: text

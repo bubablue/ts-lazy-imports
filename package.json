@@ -18,6 +18,10 @@
   ],
   "author": "Jose",
   "license": "MIT",
+  "homepage": "https://github.com/bubablue/ts-lazy-imports#readme",
+  "bugs": {
+    "url": "https://github.com/bubablue/ts-lazy-imports/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bubablue/ts-lazy-imports.git"
