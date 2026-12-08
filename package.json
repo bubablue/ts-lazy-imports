@@ -1,6 +1,6 @@
 {
   "name": "ts-lazy-imports",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript language service plugin that adds dynamic imports (next/dynamic, React.lazy, loadable, import()) to Find All References and Go to Definition in every tsserver-based editor",
   "keywords": [
     "typescript",
